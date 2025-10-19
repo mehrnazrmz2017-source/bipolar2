@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>همراه روان - اپلیکیشن مراقبت سلامت</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .overlay {
+            min-height: 100vh;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1, h2, h3, h4 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        button {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+            font-family: 'Vazir', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px auto;
+            max-width: 600px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px 0;
+            border-radius: 10px;
+            border: 2px solid #e1e8ff;
+            font-family: 'Vazir', sans-serif;
+            font-size: 14px;
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .show-password {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+        }
+
+        /* استایل‌های اضافی برای قسمت‌های مختلف */
+        .medication-buttons, .trigger-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        
+        .med-btn, .trigger-btn {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .med-btn {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            color: #333;
+        }
+        
+        .trigger-btn {
+            background: linear-gradient(135deg, #ffd89b, #19547b);
+            color: white;
+        }
+        
+        .data-entry {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border-right: 4px solid #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <!-- صفحه اصلی -->
+        <div id="home" class="card">
+            <div class="logo">🌈 همراه روان</div>
+            <h1>همراه روان</h1>
+            <h3>اپلیکیشن مراقبت و پایش سلامت</h3>
+            <div style="text-align:center;margin-top:20px;">
+                <button onclick="showRole('patient')" style="background:linear-gradient(135deg, #4ecdc4, #44a08d)">👤 ورود بیمار</button>
+                <button onclick="showRole('doctor')" style="background:linear-gradient(135deg, #ff6b6b, #ee5a52)">🏥 ورود پزشک</button>
+            </div>
+        </div>
+
+        <!-- فرم بیمار -->
+        <div id="patient" class="card hidden">
+            <h2 style="color:#ff6b6b">👤 ورود به همراه روان</h2>
+            
+            <div id="patientLogin">
+                <h3 style="color:#4ecdc4">ورود به حساب</h3>
+                <label>نام کاربری:</label>
+                <input type="text" id="p_login_username" placeholder="نام کاربری">
+                
+                <label>رمز عبور:</label>
+                <div class="password-container">
+                    <input type="password" id="p_login_password" placeholder="رمز عبور">
+                    <button type="button" class="show-password" onclick="togglePassword('p_login_password')">👁️</button>
+                </div>
+            </div>
+            
+            <div style="text-align:center;margin-top:15px;">
+                <button onclick="loginPatient()" style="background:linear-gradient(135deg, #ff6b6b, #ee5a52)">🔐 ورود به حساب</button>
+                <button onclick="goHome()" style="background:linear-gradient(135deg, #666, #333)">🚪 بازگشت</button>
+            </div>
+            
+            <div style="text-align:center; margin-top:10px;">
+                <button onclick="togglePatientForm()" style="background:linear-gradient(135deg, #a8edea, #fed6e3); color:#333; padding:8px 12px; font-size:12px;">
+                    حساب ندارید؟ ثبت نام کنید
+                </button>
+            </div>
+
+            <!-- فرم ثبت نام (مخفی) -->
+            <div id="patientRegister" class="hidden">
+                <h3 style="color:#4ecdc4">ثبت نام جدید</h3>
+                
+                <label>نام کامل:</label>
+                <input type="text" id="p_fullname" placeholder="نام و نام خانوادگی">
+                
+                <label>نام کاربری:</label>
+                <input type="text" id="p_username" placeholder="برای ورود استفاده میشود">
+                
+                <label>رمز عبور:</label>
+                <div class="password-container">
+                    <input type="password" id="p_password" placeholder="رمز عبور">
+                    <button type="button" class="show-password" onclick="togglePassword('p_password')">👁️</button>
+                </div>
+                
+                <label>تکرار رمز عبور:</label>
+                <div class="password-container">
+                    <input type="password" id="p_password_repeat" placeholder="تکرار رمز عبور">
+                    <button type="button" class="show-password" onclick="togglePassword('p_password_repeat')">👁️</button>
+                </div>
+                
+                <div style="text-align:center;margin-top:15px;">
+                    <button onclick="registerPatient()" style="background:linear-gradient(135deg, #4ecdc4, #44a08d)">📝 ثبت نام جدید</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- پنل بیمار -->
+        <div id="patientPanel" class="card hidden">
+            <h2 style="color:#ff6b6b">👤 پنل کاربری همراه روان</h2>
+            <h3 id="welcomePatient">سلام کاربر</h3>
+            
+            <div class="card" style="background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));">
+                <h3 style="color:#4ecdc4">📊 ثبت اطلاعات روزانه</h3>
+                
+                <label>تاریخ امروز:</label>
+                <input type="date" id="p_date">
+                
+                <label>مدت خواب (ساعت):</label>
+                <input type="number" id="p_sleep" placeholder="مثلاً ۷.۵" step="0.5" min="0" max="24">
+                
+                <label>حالت روحی:</label>
+                <select id="p_mood">
+                    <option value="1">😔 خیلی افسرده (1)</option>
+                    <option value="2">😟 افسرده (2)</option>
+                    <option value="3" selected>😐 متوسط (3)</option>
+                    <option value="4">🙂 خوب (4)</option>
+                    <option value="5">😊 عالی (5)</option>
+                </select>
+                
+                <label>داروهای مصرفی:</label>
+                <textarea id="p_meds" rows="2" placeholder="داروهایی که امروز مصرف کردید..."></textarea>
+                
+                <label>یادداشت روزانه:</label>
+                <textarea id="p_note" rows="3" placeholder="احساسات و تجربیات خود را بنویسید..."></textarea>
+                
+                <div style="text-align:center;margin-top:15px;">
+                    <button onclick="savePatientData()" style="background:linear-gradient(135deg, #4ecdc4, #44a08d)">💾 ذخیره اطلاعات</button>
+                    <button onclick="showResults()" style="background:linear-gradient(135deg, #ff6b6b, #ee5a52)">📋 مشاهده نتایج</button>
+                    <button onclick="logoutPatient()" style="background:linear-gradient(135deg, #666, #333)">🚪 خروج</button>
+                </div>
+            </div>
+            
+            <div id="patientResults" class="hidden">
+                <h3 style="color:#4ecdc4">📋 سابقه اطلاعات شما</h3>
+                <div id="resultsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // داده‌های برنامه
+        let patients = JSON.parse(localStorage.getItem('patients') || '[]');
+        let currentPatient = null;
+
+        // توابع اصلی
+        function goHome() {
+            document.getElementById('home').classList.remove('hidden');
+            document.getElementById('patient').classList.add('hidden');
+            document.getElementById('patientPanel').classList.add('hidden');
+        }
+
+        function showRole(role) {
+            goHome();
+            document.getElementById(role).classList.remove('hidden');
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            if (input.type === 'password') {
+                input.type = 'text';
+                button.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                button.textContent = '👁️';
+            }
+        }
+
+        function togglePatientForm() {
+            const registerDiv = document.getElementById('patientRegister');
+            const loginDiv = document.getElementById('patientLogin');
+            
+            if (registerDiv.classList.contains('hidden')) {
+                registerDiv.classList.remove('hidden');
+                loginDiv.classList.add('hidden');
+            } else {
+                registerDiv.classList.add('hidden');
+                loginDiv.classList.remove('hidden');
+            }
+        }
+
+        // ثبت نام بیمار
+        function registerPatient() {
+            const fullname = document.getElementById('p_fullname').value.trim();
+            const username = document.getElementById('p_username').value.trim();
+            const password = document.getElementById('p_password').value;
+            const passwordRepeat = document.getElementById('p_password_repeat').value;
+
+            if (!fullname || !username || !password || !passwordRepeat) {
+                alert('لطفاً تمام فیلدها را پر کنید');
+                return;
+            }
+
+            if (password !== passwordRepeat) {
+                alert('رمزهای عبور یکسان نیستند');
+                return;
+            }
+
+            if (patients.find(p => p.username === username)) {
+                alert('این نام کاربری قبلاً ثبت شده است');
+                return;
+            }
+
+            const newPatient = {
+                fullname,
+                username,
+                password,
+                data: [],
+                registeredAt: new Date().toLocaleDateString('fa-IR')
+            };
+
+            patients.push(newPatient);
+            localStorage.setItem('patients', JSON.stringify(patients));
+            
+            alert('✅ ثبت نام با موفقیت انجام شد');
+            togglePatientForm();
+        }
+
+        // ورود بیمار
+        function loginPatient() {
+            const username = document.getElementById('p_login_username').value.trim();
+            const password = document.getElementById('p_login_password').value;
+
+            const patient = patients.find(p => p.username === username);
+            
+            if (!patient) {
+                alert('⚠️ کاربری با این نام وجود ندارد');
+                return;
+            }
+
+            if (patient.password !== password) {
+                alert('❌ رمز عبور اشتباه است');
+                return;
+            }
+
+            currentPatient = patient;
+            document.getElementById('welcomePatient').textContent = `👤 سلام ${patient.fullname}`;
+            document.getElementById('patientPanel').classList.remove('hidden');
+            document.getElementById('patient').classList.add('hidden');
+            
+            // تنظیم تاریخ امروز
+            document.getElementById('p_date').valueAsDate = new Date();
+        }
+
+        // ذخیره اطلاعات بیمار
+        function savePatientData() {
+            const date = document.getElementById('p_date').value;
+            const sleep = document.getElementById('p_sleep').value;
+            const mood = document.getElementById('p_mood').value;
+            const meds = document.getElementById('p_meds').value.trim();
+            const note = document.getElementById('p_note').value.trim();
+
+            if (!date || !sleep || !mood) {
+                alert('لطفاً فیلدهای ضروری را پر کنید');
+                return;
+            }
+
+            const entry = {
+                date,
+                sleep: parseFloat(sleep),
+                mood: parseInt(mood),
+                medications: meds,
+                note,
+                timestamp: new Date().toISOString()
+            };
+
+            currentPatient.data.push(entry);
+            
+            // آپدیت در localStorage
+            const index = patients.findIndex(p => p.username === currentPatient.username);
+            if (index !== -1) {
+                patients[index] = currentPatient;
+                localStorage.setItem('patients', JSON.stringify(patients));
+            }
+
+            alert('✅ اطلاعات با موفقیت ذخیره شد');
+            
+            // پاک کردن فیلدها
+            document.getElementById('p_sleep').value = '';
+            document.getElementById('p_meds').value = '';
+            document.getElementById('p_note').value = '';
+        }
+
+        // نمایش نتایج
+        function showResults() {
+            if (!currentPatient || currentPatient.data.length === 0) {
+                alert('هنوز اطلاعاتی برای نمایش وجود ندارد');
+                return;
+            }
+
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = '';
+            
+            currentPatient.data.forEach((entry, index) => {
+                const moodText = getMoodText(entry.mood);
+                
+                const entryDiv = document.createElement('div');
+                entryDiv.className = 'data-entry';
+                entryDiv.innerHTML = `
+                    <div style="background:linear-gradient(135deg, #ff6b6b, #ee5a52); color:white; padding:10px; border-radius:8px; margin-bottom:10px;">
+                        <strong>📅 تاریخ: ${entry.date}</strong>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;">
+                        <div style="background:rgba(255,255,255,0.8); padding:10px; border-radius:8px; text-align:center;">
+                            <strong>🛌 خواب</strong><br>${entry.sleep} ساعت
+                        </div>
+                        <div style="background:rgba(255,255,255,0.8); padding:10px; border-radius:8px; text-align:center;">
+                            <strong>😊 حالت روحی</strong><br>${moodText}
+                        </div>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <strong>💊 داروها:</strong><br>
+                        ${entry.medications || 'ثبت نشده'}
+                    </div>
+                    <div style="margin-top:10px;">
+                        <strong>📝 یادداشت:</strong><br>
+                        ${entry.note || 'ثبت نشده'}
+                    </div>
+                `;
+                container.appendChild(entryDiv);
+            });
+
+            document.getElementById('patientResults').classList.remove('hidden');
+        }
+
+        function getMoodText(moodValue) {
+            const moods = {
+                1: 'خیلی افسرده 😔',
+                2: 'افسرده 😟', 
+                3: 'متوسط 😐',
+                4: 'خوب 🙂',
+                5: 'عالی 😊'
+            };
+            return moods[moodValue] || 'ثبت نشده';
+        }
+
+        function logoutPatient() {
+            currentPatient = null;
+            document.getElementById('patientResults').classList.add('hidden');
+            goHome();
+        }
+
+        // راه‌اندازی اولیه
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 همراه روان راه‌اندازی شد');
+        });
+    </script>
+</body>
+</html>
